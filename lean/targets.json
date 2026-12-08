@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042912-CA24-HannaA363569PrimeIndexCoefficientFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $i$ be the complex imaginary unit. For $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$, let $a(m)=[x^m]A(x)$, where\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}\n$$\nis interpreted coefficientwise in $\\mathbb C[[x]]$. Use the polynomial summand as written for $j\\geq 0$, including the term $1$ at $j=0$. For $j=-k$ with $k\\geq 1$, rewrite the term as\n$$\nx^{2k^2-k}\\big((1+ix^k)^{2k}\\big)^{-1}.\n$$\nThe denominator has constant coefficient $1$, so the inverse is a formal power series. At degree $m$, sum the coefficients for $0\\leq j\\leq m$ and $1\\leq k\\leq m$. Each omitted summand has no terms of degree at most $m$.\n\nProve that every prime $p>3$ satisfies\n$$\na(p)=p\\,(-1)^{(p-1)/2}-1.\n$$",
+          "title": "Hanna's A363569 prime-index coefficient formula",
+          "value": "For prime degrees greater than three, two summands survive in the bilateral expansion. The formula gives these coefficients explicitly, with their sign determined by the prime modulo four."
+        },
+        "zh": {
+          "statement": "设 $i$ 为复数虚数单位。对每个 $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$，令 $a(m)=[x^m]A(x)$，其中双边和\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}\n$$\n在 $\\mathbb C[[x]]$ 中逐系数解释。当 $j\\geq 0$ 时，使用原式的多项式项，其中 $j=0$ 的项为 $1$。当 $j=-k$ 且 $k\\geq 1$ 时，将该项改写为\n$$\nx^{2k^2-k}\\big((1+ix^k)^{2k}\\big)^{-1}.\n$$\n分母的常数项为 $1$，所以它的逆是形式幂级数。求 $m$ 次系数时，累加 $0\\leq j\\leq m$ 和 $1\\leq k\\leq m$ 的相应系数。其余各项在次数不超过 $m$ 时的系数均为零。\n\n证明对每个质数 $p>3$，都有\n$$\na(p)=p\\,(-1)^{(p-1)/2}-1.\n$$",
+          "title": "Hanna 的 OEIS A363569 质数下标系数公式",
+          "value": "在大于三的质数次数，双边展开只有两项贡献系数。该公式直接给出这些系数，其正负取决于质数模四的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A363569 NAME (%N), OFFSET (%O), formula (1), and the final FORMULA (%F) line “a(p) = p*(-1)^((p-1)/2) - 1 for primes p > 3 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "TrureTuring issue #18666, posted by ElonSG, credits the complete written proof to its Claude Code orchestrator (Claude Opus 5.5) in Statement and settlement. TrureTuring formalized the exact conjecture as D5.S1.Recurrence.HannaBilateral.OeisA363569Prime.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "revision": "25ae633460e696510b3041e0063b1e1f828b3080",
+        "sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a"
+      },
+      "state": "preparing",
+      "target_digest": "8c5f6f7f035da702fb42498344709b136330679a159fc585855d22c6882d4836"
+    }
+  }
 }
