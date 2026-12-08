@@ -24,6 +24,30 @@
           "value": "在大于三的质数次数，双边展开只有两项贡献系数。该公式直接给出这些系数，其正负取决于质数模四的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree 0 contains only the constant summand; out-of-range summands vanish. p=2 and p=3 are excluded. Odd primes have even p−1, and either square root of -1 gives equal prime coefficients.",
+        "correspondence": {
+          "conclusion": "The universally quantified coefficient identity with the exact sign and right-hand-side constant.",
+          "correspondence": "The two polynomial/inverse sums have exactly the source coefficient, and the natural exponent equals the source integer exponent.",
+          "definitions": "The degree m coefficient of formula (1) with i²=-1 and offset zero is a363569Coeff m. Factoring the negative branch gives the formal inverse used in the target.",
+          "hypotheses": "p natural prime and p>3. Complex.I squares to -1.",
+          "reviewer": "site-review-LoLS3tA7JYfnQDI8whXLjCQH-PWKkziCuJl5zyhnhog",
+          "scope": "Full second conjecture of A363569. Its sibling power-of-two conjecture and the other parameters have independent catalog records.",
+          "source_statement": "OEIS A363569, revision 20, final FORMULA clause: a(p) = p*(-1)^((p-1)/2) - 1 for primes p > 3 (conjecture). First added by Paul D. Hanna at revision 2."
+        },
+        "dependencies": "Frozen target imports Mathlib. Proof independently rebuilt from the fixed TrureTuring source, with exactly standard axioms and definitional equality to upstream claim.",
+        "domains": "Natural coefficient degree and prime indices, complex formal power series and complex equality.",
+        "evidence": {
+          "audit_sha256": "20e9d869774c1b44a31acc5d37e7d2ca0b4d5b6ea0de7bd2c80a945ef7a0c47f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b209cc5aa56ac3344d5509f3f9dd44d398cb4b55832b9f50971f86a76357cc0"
+        },
+        "nonvacuity": "There are primes 5 and 7 in the stated range; the original data give 4 and -8 respectively. The coefficient definition also gives a(0)=1.",
+        "preparer": "site-publication-25ae633460e696510b3041e0063b1e1f828b3080",
+        "reviewer": "site-review-LoLS3tA7JYfnQDI8whXLjCQH-PWKkziCuJl5zyhnhog",
+        "source_sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a",
+        "target_digest": "8c5f6f7f035da702fb42498344709b136330679a159fc585855d22c6882d4836"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "25ae633460e696510b3041e0063b1e1f828b3080",
         "sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c5f6f7f035da702fb42498344709b136330679a159fc585855d22c6882d4836"
     }
   }
