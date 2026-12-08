@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the polynomial summand as written for $j\\geq 0$, including the term $1$ at $j=0$.",
+      "id": "positive-summands",
+      "lean_fragment": "coeff m ((X : ℂ⟦X⟧) ^ j * (C Complex.I + X ^ j) ^ (2 * j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=-k$ with $k\\geq 1$, rewrite the term as",
+      "id": "negative-summands",
+      "lean_fragment": "coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C Complex.I * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At degree $m$, sum the coefficients for $0\\leq j\\leq m$ and $1\\leq k\\leq m$.",
+      "id": "finite-coefficient",
+      "lean_fragment": "(∑ j ∈ Finset.range (m + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every prime $p>3$ satisfies",
+      "id": "prime-formula",
+      "lean_fragment": "∀ p : ℕ, p.Prime → 3 < p →\n    a363569Coeff p = (p : ℂ) * (-1 : ℂ) ^ ((p - 1) / 2) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25ae633460e696510b3041e0063b1e1f828b3080",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses that coefficient by finite sums and gives its exact signed prime formula. The proof uses the two surviving divisor terms.",
+      "credit": "Paul D. Hanna, OEIS A363569, revision 2 (July 31, 2023). TrureTuring issue #18666 credits the Claude Code orchestrator (Opus 5.5) for the written argument. PR #20289 credits codex-cli for the formalization.",
+      "motivation": "Hanna asks for the coefficient of a bilateral formal generating function at prime indices greater than three.",
+      "statement": "Let $i$ be the complex imaginary unit. For $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$, let $a(m)=[x^m]A(x)$, where\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}\n$$\nis interpreted coefficientwise in $\\mathbb C[[x]]$. Use the polynomial summand as written for $j\\geq 0$, including the term $1$ at $j=0$. For $j=-k$ with $k\\geq 1$, rewrite the term as\n$$\nx^{2k^2-k}\\big((1+ix^k)^{2k}\\big)^{-1}.\n$$\nThe denominator has constant coefficient $1$, so the inverse is a formal power series. At degree $m$, sum the coefficients for $0\\leq j\\leq m$ and $1\\leq k\\leq m$. Each omitted summand has no terms of degree at most $m$.\n\nProve that every prime $p>3$ satisfies\n$$\na(p)=p\\,(-1)^{(p-1)/2}-1.\n$$",
+      "title": "Hanna's A363569 prime-index coefficient formula"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限幂级数系数和给出原数列，并断言完整的质数公式。证明计算两个非零的因子项。",
+      "credit": "Paul D. Hanna 于 2023 年 7 月 31 日在 OEIS 第 2 版提出猜想。TrureTuring 议题 #18666 将书面解答归功于 Claude Code 编排者（Opus 5.5），合并请求 #20289 记载 codex-cli 的形式化贡献。",
+      "motivation": "Hanna 在 A363569 提出双边生成函数的质数下标系数猜想，范围为所有大于三的质数。",
+      "statement": "设 $i$ 为复数虚数单位。对每个 $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$，令 $a(m)=[x^m]A(x)$，其中双边和\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}\n$$\n在 $\\mathbb C[[x]]$ 中逐系数解释。当 $j\\geq 0$ 时，使用原式的多项式项，其中 $j=0$ 的项为 $1$。当 $j=-k$ 且 $k\\geq 1$ 时，将该项改写为\n$$\nx^{2k^2-k}\\big((1+ix^k)^{2k}\\big)^{-1}.\n$$\n分母的常数项为 $1$，所以它的逆是形式幂级数。求 $m$ 次系数时，累加 $0\\leq j\\leq m$ 和 $1\\leq k\\leq m$ 的相应系数。其余各项在次数不超过 $m$ 时的系数均为零。\n\n证明对每个质数 $p>3$，都有\n$$\na(p)=p\\,(-1)^{(p-1)/2}-1.\n$$",
+      "title": "Hanna 的 OEIS A363569 质数下标系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042912-CA24-HannaA363569PrimeIndexCoefficientFormula",
+  "review_scope": {
+    "boundary_cases": "Degree 0 contains only the constant summand; out-of-range summands vanish. p=2 and p=3 are excluded. Odd primes have even p−1, and either square root of -1 gives equal prime coefficients.",
+    "correspondence": {
+      "conclusion": "The universally quantified coefficient identity with the exact sign and right-hand-side constant.",
+      "correspondence": "The two polynomial/inverse sums have exactly the source coefficient, and the natural exponent equals the source integer exponent.",
+      "definitions": "The degree m coefficient of formula (1) with i²=-1 and offset zero is a363569Coeff m. Factoring the negative branch gives the formal inverse used in the target.",
+      "hypotheses": "p natural prime and p>3. Complex.I squares to -1.",
+      "reviewer": "site-review-LoLS3tA7JYfnQDI8whXLjCQH-PWKkziCuJl5zyhnhog",
+      "scope": "Full second conjecture of A363569. Its sibling power-of-two conjecture and the other parameters have independent catalog records.",
+      "source_statement": "OEIS A363569, revision 20, final FORMULA clause: a(p) = p*(-1)^((p-1)/2) - 1 for primes p > 3 (conjecture). First added by Paul D. Hanna at revision 2."
+    },
+    "dependencies": "Frozen target imports Mathlib. Proof independently rebuilt from the fixed TrureTuring source, with exactly standard axioms and definitional equality to upstream claim.",
+    "domains": "Natural coefficient degree and prime indices, complex formal power series and complex equality.",
+    "nonvacuity": "There are primes 5 and 7 in the stated range; the original data give 4 and -8 respectively. The coefficient definition also gives a(0)=1.",
+    "preparer": "site-publication-25ae633460e696510b3041e0063b1e1f828b3080",
+    "reviewer": "site-review-LoLS3tA7JYfnQDI8whXLjCQH-PWKkziCuJl5zyhnhog",
+    "source_sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a",
+    "target_digest": "8c5f6f7f035da702fb42498344709b136330679a159fc585855d22c6882d4836"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A363569 NAME (%N), OFFSET (%O), formula (1), and the final FORMULA (%F) line “a(p) = p*(-1)^((p-1)/2) - 1 for primes p > 3 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "TrureTuring issue #18666, posted by ElonSG, credits the complete written proof to its Claude Code orchestrator (Claude Opus 5.5) in Statement and settlement. TrureTuring formalized the exact conjecture as D5.S1.Recurrence.HannaBilateral.OeisA363569Prime.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "25ae633460e696510b3041e0063b1e1f828b3080",
+    "sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a"
+  },
+  "source_digest": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a",
+  "sources": {
+    "README.md": {
+      "sha256": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\nopen PowerSeries\n\n/-- The degree-m coefficient of the A363569 bilateral generating function over ℂ. -/\nnoncomputable def a363569Coeff (m : ℕ) : ℂ :=\n  (∑ j ∈ Finset.range (m + 1),\n    coeff m ((X : ℂ⟦X⟧) ^ j * (C Complex.I + X ^ j) ^ (2 * j))) +\n  ∑ k ∈ Finset.Icc 1 m,\n    coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C Complex.I * X ^ k) ^ (2 * k))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 3 < p →\n    a363569Coeff p = (p : ℂ) * (-1 : ℂ) ^ ((p - 1) / 2) - 1\n",
+    "state": "preparing",
+    "target_digest": "8c5f6f7f035da702fb42498344709b136330679a159fc585855d22c6882d4836"
+  },
+  "target_id": "proposition"
+}
