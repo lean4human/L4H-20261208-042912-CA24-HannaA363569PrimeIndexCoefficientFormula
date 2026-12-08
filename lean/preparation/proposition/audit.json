@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "j=0 gives 1. When j>m the factor X^j forces coefficient m to vanish.",
+      "clause": "positive-summands",
+      "conclusion": "The j-th summand equals the polynomial summand of OEIS formula (1).",
+      "definitions": "The positive branch is the degree-m coefficient of X^j (i+X^j)^(2j) over complex formal power series.",
+      "dependencies": "PowerSeries.coeff, X, C and Complex.I. The local check proves the zero-degree and omitted-term equalities.",
+      "hypotheses": "i is the complex imaginary unit. j≥0 permits natural exponents.",
+      "nonvacuity": "At m=0 the j=0 term gives a(0)=1, matching the offset and first value.",
+      "quantifiers": "All natural degrees m and every integer j ≥ 0 are represented in the coefficientwise sum.",
+      "scope_and_credit": "OEIS A363569, NAME, OFFSET and formula (1), Paul D. Hanna, revision 2 and revision 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since 2k²-k≥k for k≥1, natural subtraction is exact. k=1 contributes from degree one onward.",
+      "clause": "negative-summands",
+      "conclusion": "The negative branch computes the corresponding formal power-series coefficient without analytic assumptions.",
+      "definitions": "Factoring x^(-k) out of i+x^(-k) yields x^(2k²-k) ((1+i x^k)^(2k))^(-1), the term written in the frozen target.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Inverse and the polynomial operations on complex formal series.",
+      "hypotheses": "k≥1; the unit denominator has constant coefficient one, so its inverse is defined in C[[x]].",
+      "nonvacuity": "The local Lean check verifies the unit inverse law and that the terms with k>m vanish.",
+      "quantifiers": "For every negative integer j there is exactly one positive natural k=-j.",
+      "scope_and_credit": "OEIS A363569 formula (1); the negative-index rewrite is a direct algebraic consequence of the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the second sum is empty. The positive and negative cutoff arguments work at every m.",
+      "clause": "finite-coefficient",
+      "conclusion": "Their finite sum is the coefficient [x^m] of the original bilateral formal generating function.",
+      "definitions": "Finset.range (m+1) contains exactly 0 through m. Finset.Icc 1 m contains exactly 1 through m.",
+      "dependencies": "The two finite sums use only Mathlib; the equivalence with upstream a is definitional.",
+      "hypotheses": "Omitted terms have order at least j or k respectively, hence greater than m.",
+      "nonvacuity": "The exact equality for all natural m with the fixed upstream sequence was independently compiled by rfl.",
+      "quantifiers": "Every natural coefficient index m, including zero. Both integer half-lines exhaust the source summands.",
+      "scope_and_credit": "OEIS A363569 offset 0,4 and formula (1); TrureTuring issue #18666 binding coefficient convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=2 and p=3 are excluded as in the source. At p=3 the coefficient is -3 rather than -4. At p=5 the coefficient is 4, and at p=7 it is -8.",
+      "clause": "prime-formula",
+      "conclusion": "a(p)=p·(-1)^((p−1)/2)−1 in C, identical to the integer-valued original formula. The surviving terms p i^(p−1) and i^(2p) are independent of which root of -1 is chosen.",
+      "definitions": "a363569Coeff is the exact bilateral coefficient, and Complex.I is one of the two roots of -1.",
+      "dependencies": "The complete result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f proves the definitionally equal target. Independent compilation checks precisely this solution and standard axioms.",
+      "hypotheses": "Every prime p>3 is odd, so p−1 is even and natural division by two equals the integer exponent.",
+      "nonvacuity": "5 and 7 are in the domain. No extra existence or convergence hypothesis is imposed.",
+      "quantifiers": "For every natural p, impose primality and p>3; the equality is universally quantified.",
+      "scope_and_credit": "Paul D. Hanna first added the conjecture in OEIS revision 2, 2023-07-31 13:42:36 EDT. TrureTuring issue #18666 credits its Claude Code orchestrator (Opus 5.5) for the written proof; PR #20289 credits codex-cli for the Lean and Scribe formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b209cc5aa56ac3344d5509f3f9dd44d398cb4b55832b9f50971f86a76357cc0",
+  "repository": "lean4human/L4H-20261208-042912-CA24-HannaA363569PrimeIndexCoefficientFormula",
+  "reviewer_operation": "site-review-LoLS3tA7JYfnQDI8whXLjCQH-PWKkziCuJl5zyhnhog",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the original author’s revision 2 history diff and revision 20 internal entry, as well as the pinned OEIS mirror e7d0073e1821c22d958e90d1f90e08005a00efd6. The NAME, offset, formula (1) and final FORMULA line give the complete prime-index conjecture. The frozen English manuscript, production bilingual content and Lean bytes match the publication request. Factoring negative powers and using their orders proves the finite truncation; only divisors 1 and p contribute for prime p>3, with the j=1 and k=p terms vanishing. The surviving two terms are c^(2p) and p c^(p−1); c=i gives the stated result. Both possible imaginary units yield the same even powers. The preceding power-of-two conjecture is a separate target, as are the six analogous conjectures for c=2,3,sqrt(2), all checked against their separate catalog entries. The related A260147 entry has c=1 and separately stated questions. The fixed TrureTuring Blueprint Theorem 1.2 and independently compiled result cover the entire present claim. Literature priority beyond the documented source is unverified.",
+  "source_digest": "c03150584fde6ea2a12fa487f0837d2a16d3c277f96174aeefbaef559263897a",
+  "target_id": "proposition"
+}
